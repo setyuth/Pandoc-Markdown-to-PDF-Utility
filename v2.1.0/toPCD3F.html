@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Week10_Abstraction_AbstractClasses</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="themes/professional.css" />
+  <style>
+    /* =========================================
+       PAGED.JS CONFIGURATION v2.0.0
+       ========================================= */
+
+    /* String Sets - Grab metadata from DOM */
+    meta[name="title"] {
+      string-set: doc-title content(content);
+    }
+
+    #doc-date-val {
+      string-set: doc-date content(text);
+    }
+
+    #doc-author-val {
+      string-set: doc-author content(text);
+    }
+
+    #doc-theme-val {
+      string-set: doc-theme content(text);
+    }
+
+    /* =========================================
+       PAGE LAYOUT
+       ========================================= */
+    @page {
+      size: A4;
+      margin: 10mm 6mm 15mm 10mm;
+
+      /* HEADER - Document Title */
+      @top-center {
+        content: string(doc-title) !important;
+        font-size: 9pt;
+        font-weight: 600;
+        color: #777;
+        text-align: center;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px;
+        padding-bottom: 8px;
+        /* border-bottom: 1px solid #e0e0e0; */
+      }
+
+      /* FOOTER - LEFT (Author/Prepared by) */
+      @bottom-left {
+        content: "Prepared by: " string(doc-author);
+        font-size: 8.5pt;
+        color: #666;
+      }
+
+      /* FOOTER - CENTER (Page Numbers) */
+      @bottom-center {
+        content: "Page " counter(page) " of " counter(pages);
+        font-size: 8.5pt;
+        color: #666;
+        font-weight: 500;
+      }
+
+      /* FOOTER - RIGHT (Date) */
+      @bottom-right {
+        content: "Created: " string(doc-date);
+        font-size: 8.5pt;
+        color: #666;
+      }
+    }
+
+    /* First page - no header */
+    @page :first {
+      @top-center {
+        content: none;
+      }
+    }
+
+    /* =========================================
+       ENHANCED ELEMENTS
+       ========================================= */
+    
+    /* Cover Page Styling */
+    .cover-page {
+      page-break-after: always;
+      text-align: center;
+      padding: 60px 40px;
+    }
+
+    .cover-page h1 {
+      font-size: 32pt;
+      margin-top: 100px;
+      margin-bottom: 20px;
+    }
+
+    .cover-page .subtitle {
+      font-size: 16pt;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    .cover-page .meta {
+      margin-top: 80px;
+      font-size: 11pt;
+      color: #999;
+    }
+
+    /* Page Breaks */
+    .page-break {
+      page-break-after: always;
+    }
+
+    .no-break {
+      page-break-inside: avoid;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-left: 4px solid #2196F3;
+      background: #f8f9fa;
+      padding: 12px 16px;
+      margin: 16px 0;
+      page-break-inside: avoid;
+    }
+
+    .callout.warning {
+      border-left-color: #ff9800;
+    }
+
+    .callout.danger {
+      border-left-color: #f44336;
+    }
+
+    .callout.success {
+      border-left-color: #4caf50;
+    }
+
+    /* Footnotes */
+    .footnote {
+      font-size: 8.5pt;
+      color: #666;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 8px;
+      margin-top: 20px;
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div id="doc-date-val" style="display:none;">05/08/2026</div> 
+<div id="doc-author-val" style="display:none;">Mr. SET Yuth</div> 
+<div id="doc-theme-val" style="display:none;">professional</div> 
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#week-10-abstraction-abstract-classes" id="toc-week-10-abstraction-abstract-classes">Week 10 — Abstraction: Abstract Classes</a>
+<ul>
+<li><a href="#the-fourth-pillar-part-1-defining-what-without-deciding-how" id="toc-the-fourth-pillar-part-1-defining-what-without-deciding-how">The Fourth Pillar (Part 1): Defining “What” Without Deciding “How”</a></li>
+<li><a href="#lesson-overview" id="toc-lesson-overview">Lesson Overview</a></li>
+<li><a href="#hour-plan" id="toc-hour-plan">Hour Plan</a></li>
+<li><a href="#recap-of-week-9-4-min" id="toc-recap-of-week-9-4-min">Recap of Week 9 (4 min)</a></li>
+<li><a href="#part-1-why-some-parents-should-never-be-built-directly-11-min" id="toc-part-1-why-some-parents-should-never-be-built-directly-11-min">Part 1 — Why Some Parents Should Never Be Built Directly (11 min)</a>
+<ul>
+<li><a href="#open-with-a-story-3-min" id="toc-open-with-a-story-3-min">Open with a story (3 min)</a></li>
+<li><a href="#definition" id="toc-definition">Definition</a></li>
+<li><a href="#three-real-world-category-not-a-real-thing-scenarios" id="toc-three-real-world-category-not-a-real-thing-scenarios">Three Real-World “Category, Not a Real Thing” Scenarios</a></li>
+<li><a href="#what-abstraction-is-not" id="toc-what-abstraction-is-not">What Abstraction Is NOT</a></li>
+</ul></li>
+<li><a href="#part-2-abstract-methods-a-contract-with-no-body-11-min" id="toc-part-2-abstract-methods-a-contract-with-no-body-11-min">Part 2 — Abstract Methods: A Contract With No Body (11 min)</a>
+<ul>
+<li><a href="#open-with-a-story-2-min" id="toc-open-with-a-story-2-min">Open with a story (2 min)</a></li>
+<li><a href="#definition-1" id="toc-definition-1">Definition</a></li>
+<li><a href="#abstract-method-vs-regular-method-side-by-side" id="toc-abstract-method-vs-regular-method-side-by-side">Abstract Method vs Regular Method — Side-by-Side</a></li>
+<li><a href="#why-force-it-the-safety-net" id="toc-why-force-it-the-safety-net">Why Force It? The Safety Net</a></li>
+</ul></li>
+<li><a href="#part-3-abstract-class-vs-regular-parent-class-10-min" id="toc-part-3-abstract-class-vs-regular-parent-class-10-min">Part 3 — Abstract Class vs Regular Parent Class (10 min)</a>
+<ul>
+<li><a href="#open-with-a-question-2-min" id="toc-open-with-a-question-2-min">Open with a question (2 min)</a></li>
+<li><a href="#side-by-side-comparison" id="toc-side-by-side-comparison">Side-by-Side Comparison</a></li>
+<li><a href="#the-decision-rule" id="toc-the-decision-rule">The Decision Rule</a></li>
+</ul></li>
+<li><a href="#part-4-mixing-abstract-and-concrete-partial-blueprints-9-min" id="toc-part-4-mixing-abstract-and-concrete-partial-blueprints-9-min">Part 4 — Mixing Abstract and Concrete: Partial Blueprints (9 min)</a>
+<ul>
+<li><a href="#open-with-a-story-2-min-1" id="toc-open-with-a-story-2-min-1">Open with a story (2 min)</a></li>
+<li><a href="#abstract-classes-can-have-both-kinds-of-methods" id="toc-abstract-classes-can-have-both-kinds-of-methods">Abstract Classes Can Have BOTH Kinds of Methods</a></li>
+</ul></li>
+<li><a href="#part-5-java-as-illustration-8-min" id="toc-part-5-java-as-illustration-8-min">Part 5 — Java as Illustration (8 min)</a>
+<ul>
+<li><a href="#reading-abstraction-as-a-concept" id="toc-reading-abstraction-as-a-concept">Reading Abstraction as a Concept</a></li>
+<li><a href="#what-happens-if-you-try-to-skip-it" id="toc-what-happens-if-you-try-to-skip-it">What Happens If You Try to Skip It</a></li>
+<li><a href="#polymorphism-still-works-exactly-the-same-way" id="toc-polymorphism-still-works-exactly-the-same-way">Polymorphism Still Works Exactly the Same Way</a></li>
+<li><a href="#reading-as-plain-english" id="toc-reading-as-plain-english">Reading as Plain English</a></li>
+</ul></li>
+<li><a href="#test-checkpoint" id="toc-test-checkpoint">Test Checkpoint</a></li>
+<li><a href="#common-misconceptions" id="toc-common-misconceptions">Common Misconceptions</a></li>
+<li><a href="#extension-challenges" id="toc-extension-challenges">Extension Challenges</a>
+<ul>
+<li><a href="#basic-should-it-be-abstract" id="toc-basic-should-it-be-abstract">🟢 Basic — Should It Be Abstract?</a></li>
+<li><a href="#intermediate-regular-or-abstract-method" id="toc-intermediate-regular-or-abstract-method">🟡 Intermediate — Regular or Abstract Method?</a></li>
+<li><a href="#advanced-design-a-mixed-abstract-class" id="toc-advanced-design-a-mixed-abstract-class">🔴 Advanced — Design a Mixed Abstract Class</a></li>
+</ul></li>
+<li><a href="#lesson-summary" id="toc-lesson-summary">Lesson Summary</a></li>
+<li><a href="#homework-prep-for-interfaces-week-11" id="toc-homework-prep-for-interfaces-week-11">Homework (Prep for Interfaces, Week 11)</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="week-10-abstraction-abstract-classes">Week 10 — Abstraction: Abstract Classes</h1>
+<h2 id="the-fourth-pillar-part-1-defining-what-without-deciding-how">The Fourth Pillar (Part 1): Defining “What” Without Deciding “How”</h2>
+<p><strong>Date:</strong> Wednesday, 5 August 2026 | <strong>Time:</strong> 6:30 PM – 7:30 PM | <strong>Course:</strong> Object-Oriented Programming Concepts</p>
+<hr />
+<h2 id="lesson-overview">Lesson Overview</h2>
+<table>
+<colgroup>
+<col style="width: 42%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Abstraction — abstract classes and abstract methods that force children to provide their own implementation</td>
+</tr>
+<tr>
+<td><strong>Date &amp; Time</strong></td>
+<td>Wednesday, 5 August 2026 · 6:30 PM – 7:30 PM</td>
+</tr>
+<tr>
+<td><strong>Duration</strong></td>
+<td>1 hour</td>
+</tr>
+<tr>
+<td><strong>Format</strong></td>
+<td>Online (Google Meet) — Concept explanation + real-world discussion + light illustration</td>
+</tr>
+<tr>
+<td><strong>Prerequisites</strong></td>
+<td>Week 6 (Inheritance), Week 7 (Overriding), Week 9 (Polymorphism — especially “a parent action with no sensible default”)</td>
+</tr>
+<tr>
+<td><strong>Focus</strong></td>
+<td>OOP concept understanding — Java used only as illustration</td>
+</tr>
+<tr>
+<td><strong>Outcome</strong></td>
+<td>Students can explain why some parent classes should never be built directly, define “abstract method” as an action with no body that forces children to implement it, distinguish an abstract class from a regular parent class, and explain why abstraction and polymorphism work together</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="hour-plan">Hour Plan</h2>
+<pre><code>00:00 – 00:04   Recap of Week 9 + Homework check
+00:04 – 00:15   Part 1 — Why Some Parents Should Never Be Built Directly
+00:15 – 00:26   Part 2 — Abstract Methods: A Contract With No Body
+00:26 – 00:36   Part 3 — Abstract Class vs Regular Parent Class
+00:36 – 00:45   Part 4 — Mixing Abstract and Concrete: Partial Blueprints
+00:45 – 00:53   Part 5 — Java as Illustration (light)
+00:53 – 01:00   Checkpoint + Homework</code></pre>
+<blockquote>
+<p>🖥️ <strong>Google Meet tip:</strong> Keep Week10_Summary_Examples.md open in a second tab — it has a completely different set of real-world stories (musical instruments and employee contracts) ready for every part of this lesson.</p>
+</blockquote>
+<hr />
+<h2 id="recap-of-week-9-4-min">Recap of Week 9 (4 min)</h2>
+<p>Ask students verbally:</p>
+<ol type="1">
+<li><p>“What does polymorphism mean, in one sentence?”<br />
+<em>→ Calling the same action on different objects produces behavior specific to each object’s actual type.</em></p></li>
+<li><p>“From homework — your <code>Shape.area()</code> action had no real formula, it just returned 0. Why couldn’t <code>Shape</code> have one correct formula that worked for every shape?”<br />
+<em>→ Every shape calculates area completely differently — there is no single formula that makes sense for a generic, undefined shape.</em></p></li>
+<li><p>“If <code>area()</code> on a generic <code>Shape</code> doesn’t mean anything real, should anyone ever be allowed to create a plain <code>Shape</code> object and call <code>area()</code> on it?”<br />
+<em>→ No — a “shape” that isn’t a circle, rectangle, or triangle doesn’t really exist. It’s just a category, not a real thing.</em></p></li>
+<li><p>Transition question: “What if we could tell Java: ‘No one is allowed to create a plain Shape object — Shape only exists so that Circle, Rectangle, and Triangle can build on it, and each of THEM must provide their own area()’? That rule is today’s entire lesson.”</p></li>
+</ol>
+<hr />
+<h2 id="part-1-why-some-parents-should-never-be-built-directly-11-min">Part 1 — Why Some Parents Should Never Be Built Directly (11 min)</h2>
+<h3 id="open-with-a-story-3-min">Open with a story (3 min)</h3>
+<blockquote>
+<p>“Think about the word ‘Vehicle.’ Have you ever seen an actual, physical object that is just a ‘vehicle’ and nothing more specific? Not a car, not a motorbike, not a bicycle — just a bare ‘vehicle,’ sitting in a parking lot?</p>
+<p>No — because ‘vehicle’ is a <em>category</em>, not a real thing you can build. Every actual vehicle you have ever seen was ALWAYS a more specific type: a car, a motorbike, a bicycle. ‘Vehicle’ only exists as an idea that ties them together — it describes what they have in common, but it was never meant to be built on its own.”</p>
+</blockquote>
+<hr />
+<h3 id="definition">Definition</h3>
+<blockquote>
+<p><strong>Abstraction</strong> (through abstract classes) is the OOP concept of defining a parent class that describes <em>what its children have in common</em> — without ever intending for that parent to be built as a real, standalone object. An <strong>abstract class</strong> is a parent class that cannot be directly instantiated; it exists only to be extended.</p>
+</blockquote>
+<hr />
+<h3 id="three-real-world-category-not-a-real-thing-scenarios">Three Real-World “Category, Not a Real Thing” Scenarios</h3>
+<p>Work through each one. Ask: “Have you ever seen this thing exist on its own, with no more specific type? Or does it only ever appear as a specific child?”</p>
+<pre><code>SCENARIO 1 — SHAPES (from Week 9 homework)
+─────────────────────────────────────────────────────────────────────
+Category:            Shape
+Always appears as:    Circle, Rectangle, Triangle — never as a bare
+                       &quot;Shape&quot; with no defined form
+
+Why abstract?
+  &quot;Shape&quot; only describes what circles, rectangles, and
+  triangles have in common (they all have an area). It was
+  never meant to be a real object on its own.
+─────────────────────────────────────────────────────────────────────
+
+SCENARIO 2 — BANK ACCOUNTS
+─────────────────────────────────────────────────────────────────────
+Category:            BankAccount
+Always appears as:    SavingsAccount, CheckingAccount — never as a
+                       bare &quot;BankAccount&quot; with no rules attached
+
+Why abstract?
+  Every real bank account has specific interest rules,
+  withdrawal limits, and fees. A &quot;BankAccount&quot; with none of
+  these defined isn&#39;t a real account a bank would ever open.
+─────────────────────────────────────────────────────────────────────
+
+SCENARIO 3 — EMPLOYEES (payroll system)
+─────────────────────────────────────────────────────────────────────
+Category:            Employee
+Always appears as:    FullTimeEmployee, ContractEmployee — never
+                       as a bare &quot;Employee&quot; with no pay structure
+
+Why abstract?
+  Every real employee has a specific way their pay is
+  calculated. A generic &quot;Employee&quot; with no pay formula
+  isn&#39;t someone payroll could actually pay.
+─────────────────────────────────────────────────────────────────────</code></pre>
+<hr />
+<h3 id="what-abstraction-is-not">What Abstraction Is NOT</h3>
+<pre><code>NOT ABSTRACTION:
+─────────────────────────────────────────────────────────────
+A parent class that is perfectly fine to use on its own
+  → &quot;Person&quot; (Week 6) makes sense as a real, standalone
+    object — a generic person can exist and introduce()
+    themselves without being a Student or Teacher
+
+Simply not creating an object of a class, by choice
+  → choosing not to build something isn&#39;t the same as
+    the class being FORBIDDEN from being built
+
+ABSTRACTION:
+─────────────────────────────────────────────────────────────
+A parent class that the language itself PREVENTS anyone
+from building directly — because it only exists to define
+a shared category for its children.
+  → Shape can never be built directly — Java enforces this,
+    it isn&#39;t just a polite suggestion
+─────────────────────────────────────────────────────────────</code></pre>
+<hr />
+<h2 id="part-2-abstract-methods-a-contract-with-no-body-11-min">Part 2 — Abstract Methods: A Contract With No Body (11 min)</h2>
+<h3 id="open-with-a-story-2-min">Open with a story (2 min)</h3>
+<blockquote>
+<p>“Imagine a company posts a job description that says: ‘Every Sales Representative MUST submit a monthly sales report.’ The job description doesn’t say HOW to write the report — it just states that submitting one is REQUIRED. Each region writes their report differently, based on their own local format.</p>
+<p>The job description is a <strong>contract</strong>: it demands that the action happens, without dictating how. That is exactly what an abstract method is.”</p>
+</blockquote>
+<hr />
+<h3 id="definition-1">Definition</h3>
+<blockquote>
+<p>An <strong>abstract method</strong> is an action declared in the parent class with NO body — no actual instructions inside it. It exists purely to say: “Every child of mine MUST provide their own version of this action.” A child that fails to do so is not allowed to exist as a real, buildable object.</p>
+</blockquote>
+<hr />
+<h3 id="abstract-method-vs-regular-method-side-by-side">Abstract Method vs Regular Method — Side-by-Side</h3>
+<pre><code>REGULAR METHOD (has a body)              ABSTRACT METHOD (no body)
+────────────────────────────────────────────────────────────────────
+Contains real instructions                Contains NO instructions —
+that actually run                          just the action&#39;s name and
+                                            what it expects/returns
+
+Children MAY override it if they          Children MUST override it —
+want different behavior — it&#39;s            there is no default to fall
+optional                                   back on
+
+Example: Person.introduce()               Example: Shape.area()
+  &quot;Hi, I am [name]&quot; — a real,                just says &quot;every Shape
+  usable default already exists              MUST have an area() —
+                                              figure out your own formula&quot;
+────────────────────────────────────────────────────────────────────</code></pre>
+<hr />
+<h3 id="why-force-it-the-safety-net">Why Force It? The Safety Net</h3>
+<blockquote>
+<p>“What happens if a new <code>Triangle</code> class extends <code>Shape</code> but the developer FORGETS to write an <code>area()</code> method?”</p>
+</blockquote>
+<pre><code>WITHOUT AN ABSTRACT METHOD:
+─────────────────────────────────────────────────────────────
+Triangle silently inherits nothing useful for area().
+Calling triangle.area() either doesn&#39;t exist (error way
+too late) or worse — silently returns something meaningless
+like 0, and nobody notices until a report is wrong.
+─────────────────────────────────────────────────────────────
+
+WITH AN ABSTRACT METHOD:
+─────────────────────────────────────────────────────────────
+The moment the developer tries to write:
+    public class Triangle extends Shape { }
+Java immediately reports an error:
+    &quot;Triangle must implement the abstract method area()&quot;
+
+The mistake is caught the moment the class is written —
+not months later when a report shows a wrong number.
+─────────────────────────────────────────────────────────────</code></pre>
+<hr />
+<h2 id="part-3-abstract-class-vs-regular-parent-class-10-min">Part 3 — Abstract Class vs Regular Parent Class (10 min)</h2>
+<h3 id="open-with-a-question-2-min">Open with a question (2 min)</h3>
+<blockquote>
+<p>“We built <code>Person</code> as a parent class back in Week 6, and it worked perfectly fine to create a plain <code>Person</code> object. Today we’re saying <code>Shape</code> should NEVER be built directly. What’s the actual difference between these two parents?”</p>
+</blockquote>
+<hr />
+<h3 id="side-by-side-comparison">Side-by-Side Comparison</h3>
+<pre><code>REGULAR PARENT CLASS (e.g. Person)      ABSTRACT CLASS (e.g. Shape)
+────────────────────────────────────────────────────────────────────
+CAN YOU BUILD IT DIRECTLY?
+Yes — new Person(&quot;Chan&quot;, 45) is         No — Java forbids it. You
+completely valid and useful             cannot write new Shape()
+
+DOES IT HAVE TO HAVE                    Usually yes — at least one
+ABSTRACT METHODS?                       action with no real default,
+No — every method can have a            forcing children to define
+real, working default                   their own version
+
+WHEN TO USE THIS DESIGN?
+The parent represents something         The parent represents only
+REAL that could exist on its            a CATEGORY — no real version
+own (a generic person exists)           of &quot;just a Shape&quot; exists
+
+WHAT CHILDREN GET
+All of the parent&#39;s real,               All of the parent&#39;s real
+working behavior, which they            behavior (if any) PLUS a
+may optionally override                 REQUIREMENT to implement
+                                         the abstract parts
+────────────────────────────────────────────────────────────────────</code></pre>
+<hr />
+<h3 id="the-decision-rule">The Decision Rule</h3>
+<pre><code>ASK YOURSELF:
+─────────────────────────────────────────────────────────────
+&quot;If I created a plain object of this parent class, with no
+more specific child type — would that object make real
+sense in the real world?&quot;
+
+  YES → regular parent class (like Person)
+  NO  → abstract class (like Shape, BankAccount, Employee)
+─────────────────────────────────────────────────────────────</code></pre>
+<hr />
+<h2 id="part-4-mixing-abstract-and-concrete-partial-blueprints-9-min">Part 4 — Mixing Abstract and Concrete: Partial Blueprints (9 min)</h2>
+<h3 id="open-with-a-story-2-min-1">Open with a story (2 min)</h3>
+<blockquote>
+<p>“Think about a franchise contract again — but this time, imagine the contract says: ‘Every branch MUST use our standard cash register process (this part is fixed and identical everywhere). But every branch MUST design its own local menu (this part is required, but each branch decides how).’</p>
+<p>One document. Two kinds of rules: some parts are already decided for everyone (shared, working behavior), and some parts are deliberately left open, but REQUIRED to be filled in (abstract methods).”</p>
+</blockquote>
+<hr />
+<h3 id="abstract-classes-can-have-both-kinds-of-methods">Abstract Classes Can Have BOTH Kinds of Methods</h3>
+<pre><code>Shape (abstract class) contains:
+
+  REGULAR METHOD (shared, working behavior — same for all):
+    describe() → &quot;This shape is called: &quot; + name
+                 (every shape can describe itself the same way)
+
+  ABSTRACT METHOD (no default — every child MUST define it):
+    area()     → no body — Circle, Rectangle, and Triangle
+                 must each provide their own formula</code></pre>
+<pre><code>THE KEY INSIGHT:
+─────────────────────────────────────────────────────────────
+An abstract class is NOT &quot;all rules, no behavior.&quot;
+It&#39;s a MIX:
+  - Some actions are already fully written and shared
+    (just like a regular parent class)
+  - Some actions are deliberately left as REQUIREMENTS,
+    with no default, because no single answer works for
+    every child
+
+This lets a designer say: &quot;Here&#39;s everything you get for
+free. Here&#39;s the ONE thing only you can decide.&quot;
+─────────────────────────────────────────────────────────────</code></pre>
+<hr />
+<h2 id="part-5-java-as-illustration-8-min">Part 5 — Java as Illustration (8 min)</h2>
+<blockquote>
+<p><strong>Reminder:</strong> Java is just how we write these concepts down. Focus on the concept, not the syntax.</p>
+</blockquote>
+<h3 id="reading-abstraction-as-a-concept">Reading Abstraction as a Concept</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">// ABSTRACT PARENT — cannot be built directly</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">abstract</span> <span class="kw">class</span> <span class="bu">Shape</span> <span class="op">{</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="bu">String</span> name<span class="op">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">Shape</span><span class="op">(</span><span class="bu">String</span> name<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">name</span> <span class="op">=</span> name<span class="op">;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="co">// REGULAR METHOD — shared, working behavior for every shape</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">describe</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span><span class="st">&quot;This shape is called: &quot;</span> <span class="op">+</span> name<span class="op">);</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">// ABSTRACT METHOD — no body, every child MUST provide one</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="kw">abstract</span> <span class="dt">double</span> <span class="fu">area</span><span class="op">();</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="co">// CHILD — must implement area() or Java will not allow this class to exist</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> Circle <span class="kw">extends</span> <span class="bu">Shape</span> <span class="op">{</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">double</span> radius<span class="op">;</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="fu">Circle</span><span class="op">(</span><span class="dt">double</span> radius<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>        <span class="kw">super</span><span class="op">(</span><span class="st">&quot;Circle&quot;</span><span class="op">);</span></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">radius</span> <span class="op">=</span> radius<span class="op">;</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Override</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">double</span> <span class="fu">area</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">PI</span> <span class="op">*</span> radius <span class="op">*</span> radius<span class="op">;</span></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> <span class="bu">Rectangle</span> <span class="kw">extends</span> <span class="bu">Shape</span> <span class="op">{</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">double</span> width<span class="op">;</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">double</span> height<span class="op">;</span></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">Rectangle</span><span class="op">(</span><span class="dt">double</span> width<span class="op">,</span> <span class="dt">double</span> height<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>        <span class="kw">super</span><span class="op">(</span><span class="st">&quot;Rectangle&quot;</span><span class="op">);</span></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">width</span>  <span class="op">=</span> width<span class="op">;</span></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">height</span> <span class="op">=</span> height<span class="op">;</span></span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Override</span></span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">double</span> <span class="fu">area</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> width <span class="op">*</span> height<span class="op">;</span></span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="what-happens-if-you-try-to-skip-it">What Happens If You Try to Skip It</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Shape</span> s <span class="op">=</span> <span class="kw">new</span> <span class="bu">Shape</span><span class="op">(</span><span class="st">&quot;Generic&quot;</span><span class="op">);</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">// ERROR: Shape is abstract; cannot be instantiated</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Java refuses this at the moment it is written — not later.</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> Triangle <span class="kw">extends</span> <span class="bu">Shape</span> <span class="op">{</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">// (forgot to write area())</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co">// ERROR: Triangle is not abstract and does not override</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">// the abstract method area() in Shape</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="co">// Java catches the missing implementation immediately.</span></span></code></pre></div>
+<h3 id="polymorphism-still-works-exactly-the-same-way">Polymorphism Still Works Exactly the Same Way</h3>
+<div class="sourceCode" id="cb12"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Shape</span><span class="op">[]</span> shapes <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="fu">Circle</span><span class="op">(</span><span class="dv">5</span><span class="op">),</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="bu">Rectangle</span><span class="op">(</span><span class="dv">4</span><span class="op">,</span> <span class="dv">6</span><span class="op">)</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="bu">Shape</span> s <span class="op">:</span> shapes<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    s<span class="op">.</span><span class="fu">describe</span><span class="op">();</span>                 <span class="co">// shared behavior — same for all</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>s<span class="op">.</span><span class="fu">area</span><span class="op">());</span> <span class="co">// abstract behavior — each own formula</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="reading-as-plain-english">Reading as Plain English</h3>
+<pre><code>CONCEPT TRANSLATION TABLE
+────────────────────────────────────────────────────────────
+Java code                     OOP concept meaning
+──────────────────────────  ──────────────────────────────────────
+abstract class Shape          &quot;This is only a category — no one
+                               may build a plain Shape object&quot;
+public abstract double area() &quot;Every child MUST provide their
+                               own version — no default exists&quot;
+describe()                     Shared, working behavior — every
+                               child gets this for free
+new Shape(&quot;Generic&quot;)           Forbidden — caught immediately as
+                               an error, not a silent bug
+────────────────────────────────────────────────────────────</code></pre>
+<hr />
+<h2 id="test-checkpoint">Test Checkpoint</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />Can explain why some parent classes (like Shape) should never be built directly, using a real-world “category, not a real thing” example</label></li>
+<li><label><input type="checkbox" />Can define “abstract method” as an action with no body that forces every child to implement it</label></li>
+<li><label><input type="checkbox" />Can state the decision rule for choosing abstract class vs regular parent class</label></li>
+<li><label><input type="checkbox" />Can explain why an abstract class can contain BOTH regular methods and abstract methods</label></li>
+<li><label><input type="checkbox" />Can predict the Java error that occurs when a child class forgets to implement an inherited abstract method</label></li>
+</ul>
+<hr />
+<h2 id="common-misconceptions">Common Misconceptions</h2>
+<table>
+<colgroup>
+<col style="width: 51%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr>
+<th>Misconception</th>
+<th>Clarification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>“Abstract class just means a parent class that isn’t used much”</td>
+<td>No — “abstract” is an enforced rule. Java physically prevents you from creating an object of an abstract class, no matter how much or little it’s “used.”</td>
+</tr>
+<tr>
+<td>“Every parent class should be abstract”</td>
+<td>No — only make a class abstract when a plain, standalone object of it would not make real-world sense (Shape). Person from Week 6 is a fine regular parent class because a plain Person genuinely can exist.</td>
+</tr>
+<tr>
+<td>“An abstract class can only contain abstract methods”</td>
+<td>False — abstract classes often mix regular methods (shared, working behavior) with abstract methods (required, no default). This is one of their biggest strengths.</td>
+</tr>
+<tr>
+<td>“If a class has one abstract method, all its methods must also be abstract”</td>
+<td>No — you can have any combination. A class can have 5 regular methods and 1 abstract method, as long as at least one method has no body.</td>
+</tr>
+<tr>
+<td>“Abstract methods and method overriding are unrelated”</td>
+<td>They’re connected — an abstract method REQUIRES overriding (it’s mandatory, not optional), while a regular inherited method only ALLOWS overriding (it’s optional). Both use the same override mechanism from Week 7.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="extension-challenges">Extension Challenges</h2>
+<h3 id="basic-should-it-be-abstract">🟢 Basic — Should It Be Abstract?</h3>
+<p>For each parent class below, decide whether it should be a regular parent class or an abstract class. Justify your answer using the decision rule from Part 3.</p>
+<ol type="1">
+<li><code>Animal</code> — with children <code>Dog</code>, <code>Cat</code>, <code>Bird</code></li>
+<li><code>Person</code> — with children <code>Student</code>, <code>Teacher</code> (from Week 6)</li>
+<li><code>PaymentMethod</code> — with children <code>CashPayment</code>, <code>CardPayment</code></li>
+<li><code>Book</code> — with children <code>EBook</code>, <code>AudioBook</code>, <code>PaperBook</code></li>
+</ol>
+<h3 id="intermediate-regular-or-abstract-method">🟡 Intermediate — Regular or Abstract Method?</h3>
+<p>For the abstract class <code>Employee</code> with children <code>Manager</code> and <code>Intern</code>, decide whether each method below should be a REGULAR method (shared, working default) or an ABSTRACT method (no default, must be implemented by each child). Explain why.</p>
+<ol type="1">
+<li><code>getEmployeeId()</code> — every employee gets an ID the exact same way, using a shared counter</li>
+<li><code>calculatePay()</code> — Managers and Interns are paid using completely different formulas</li>
+<li><code>clockIn()</code> — every employee clocks in using the exact same shared time-tracking system</li>
+<li><code>getJobDuties()</code> — every employee type has a completely different list of responsibilities</li>
+</ol>
+<h3 id="advanced-design-a-mixed-abstract-class">🔴 Advanced — Design a Mixed Abstract Class</h3>
+<p>Design (in plain English, no code required) an abstract class <code>MusicalInstrument</code> with children <code>Piano</code>, <code>Guitar</code>, and <code>Drum</code>.</p>
+<ul>
+<li>Identify at least ONE action that should be a REGULAR method with shared behavior for all instruments (e.g., something every instrument does the same way).</li>
+<li>Identify at least ONE action that MUST be an ABSTRACT method because each instrument produces sound completely differently.</li>
+<li>Explain, in one sentence, why <code>MusicalInstrument</code> itself should never be built directly.</li>
+</ul>
+<hr />
+<h2 id="lesson-summary">Lesson Summary</h2>
+<pre><code>TODAY&#39;S KEY TAKEAWAYS
+────────────────────────────────────────────────────────────
+1. ABSTRACTION (via abstract classes) defines a parent that
+   represents only a CATEGORY — never meant to be built as
+   a real, standalone object.
+
+2. An ABSTRACT CLASS cannot be instantiated directly. Java
+   enforces this rule — it is not just a design suggestion.
+
+3. An ABSTRACT METHOD has no body. It is a CONTRACT that
+   forces every child to provide its own implementation —
+   there is no default to fall back on.
+
+4. Abstract classes can mix REGULAR methods (shared,
+   working behavior) with ABSTRACT methods (required, no
+   default) — giving children free behavior AND required
+   behavior in the same parent.
+
+5. THE DECISION RULE: if a plain object of the parent class
+   would not make real-world sense on its own, make it
+   abstract.
+
+6. Abstraction and Polymorphism (Week 9) work together:
+   abstract methods GUARANTEE that every child has properly
+   overridden the shared action, so polymorphic loops always
+   work correctly, for every current and future child type.
+────────────────────────────────────────────────────────────</code></pre>
+<hr />
+<h2 id="homework-prep-for-interfaces-week-11">Homework (Prep for Interfaces, Week 11)</h2>
+<p>Design the following system in plain English — code is optional (bonus only):</p>
+<p><strong>Abstract <code>PaymentMethod</code> → <code>CashPayment</code>, <code>CardPayment</code>, <code>QRPayment</code> hierarchy:</strong></p>
+<ol type="1">
+<li><p><code>PaymentMethod</code> (abstract): attribute: <code>amount</code> |</p>
+<ul>
+<li>REGULAR method: <code>printReceipt()</code> — shared behavior: prints “Receipt: $[amount] paid”</li>
+<li>ABSTRACT method: <code>processPayment()</code> — no default, each child must define its own way of actually processing the payment</li>
+</ul></li>
+<li><p><code>CashPayment extends PaymentMethod</code>: overrides <code>processPayment()</code> — counts physical bills, calculates change</p></li>
+<li><p><code>CardPayment extends PaymentMethod</code>: overrides <code>processPayment()</code> — contacts the bank, waits for approval</p></li>
+<li><p><code>QRPayment extends PaymentMethod</code>: overrides <code>processPayment()</code> — generates a QR code, waits for a scan</p></li>
+</ol>
+<p>For each method, state clearly: is it REGULAR or ABSTRACT, and why? Then write, in plain English, what would happen if you tried to write <code>new PaymentMethod(50)</code> directly — and why Java would refuse it.</p>
+<p><strong>Concept to carry forward:</strong> Notice that <code>PaymentMethod</code> still has ONE regular, shared method (<code>printReceipt()</code>). Next week we look at a DIFFERENT kind of abstraction — one where a class defines ONLY a pure contract, with NO shared behavior at all: <strong>Interfaces</strong> (Week 11).</p>
+<hr />
+<p><em>Week 10 of 16 | Object-Oriented Programming Concepts | <span class="citation" data-cites="KhmerSide">@KhmerSide</span> | syuthd.com</em></p>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* =========================================================
+   FONTS v2.3.0  -  Khmer font: Kantumruy Pro (only)
+   Loaded BEFORE the theme, so every theme uses these fonts.
+   To change the font later, edit --font-body / --font-code
+   below (one place) and the font name in @font-face.
+   ========================================================= */
+
+/* 1) Use the installed font; 2) or the files in the fonts/ folder.
+      (Download: Google Fonts -> "Kantumruy Pro".)               */
+@font-face {
+  font-family: "Kantumruy Pro";
+  font-style: normal;
+  font-weight: 100 700;
+  src: local("Kantumruy Pro"), local("KantumruyPro-Regular"),
+       url("fonts/KantumruyPro-VariableFont_wght.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Kantumruy Pro";
+  font-style: italic;
+  font-weight: 100 700;
+  src: local("Kantumruy Pro Italic"), local("KantumruyPro-Italic"),
+       url("fonts/KantumruyPro-Italic-VariableFont_wght.ttf") format("truetype");
+}
+
+:root {
+  /* Text, headings, tables, header and footer */
+  --font-body: "Kantumruy Pro", "Khmer UI", "Noto Sans Khmer", sans-serif;
+  /* Code: Latin glyphs in a code font, Khmer glyphs in Kantumruy Pro */
+  --font-code: "Cascadia Code", Consolas, "Courier New", "Kantumruy Pro", monospace;
+}
+
+/* Good line breaking for Khmer (no spaces between words) */
+body {
+  font-family: var(--font-body);
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-synthesis: none;
+}
